@@ -1,0 +1,10 @@
+# Dependencies & build output
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Personal local config (only config.example.json is tracked)
+personal_data/*
+!personal_data/config.example.json
+.env
+.env.*

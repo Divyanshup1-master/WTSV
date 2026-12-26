@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" class="dark" data-ui-skin="whatsapp" data-emoji="noto">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#161717" />
+    <title>WhatsApp Vault — Offline Archive</title>
+    <link rel="icon" type="image/png" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <link rel="manifest" href="./manifest.json" />
+    <!-- Open-source Google Noto Color Emoji (SIL OFL 1.1 / Apache 2.0 — legal for GitHub Pages) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem('wa_vault_ui_skin_v1') === 'telegram' ? 'telegram' : 'whatsapp';
+          var e = localStorage.getItem('wa_vault_emoji_pack_v1') === 'system' ? 'system' : 'noto';
+          document.documentElement.setAttribute('data-ui-skin', s);
+          document.documentElement.setAttribute('data-emoji', e);
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute('content', s === 'whatsapp' ? '#161717' : '#0e1621');
+        } catch (err) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-[#161717] text-[#f1f3f4] antialiased selection:bg-[#103529]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

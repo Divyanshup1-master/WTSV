@@ -1,0 +1,241 @@
+@import "tailwindcss";
+
+/* ============== DUAL-THEME DESIGN TOKENS (WA Dark default ↔ TG Dark) ============== */
+:root,
+html[data-ui-skin="whatsapp"] {
+  --rail-bg: #1d1f1f;
+  --rail-border: #2c2e2e;
+  --rail-active-bg: #2e3131;
+  --rail-active-fg: #e9edef;
+  --rail-fg: #9aa0a6;
+  --sidebar-bg: #161717;
+  --canvas-bg: #161717;
+  --panel-bg: #161717;
+  --header-bg: #161717;
+  --header-bar-bg: rgba(22, 23, 23, 0.96);
+  --surface-1: #242626;
+  --surface-2: #2e3030;
+  --surface-hover: rgba(255, 255, 255, 0.055);
+  --border-subtle: #282a2a;
+  --text-main: #f1f3f4;
+  --text-dim: #9aa0a6;
+  --text-muted: #7b8186;
+  --accent: #21c063;
+  --accent-hover: #2bd371;
+  --accent-soft: #103529;
+  --accent-fg: #d9fdd3;
+  --accent-btn-fg: #0a1014;
+  --badge-count-bg: #21c063;
+  --badge-count-fg: #0a1014;
+  --row-selected: #2e2f2f;
+  --row-selected-sub: #cfd6d9;
+  --msg-out: #144d37;
+  --msg-in: #242626;
+  --msg-meta: #b7c9bf;
+  --tick-color: #53bdeb;
+  --quote-out-bg: rgba(0, 0, 0, 0.24);
+  --quote-out-bar: #21c063;
+  --quote-in-bg: rgba(0, 0, 0, 0.28);
+  --quote-in-bar: #e26c8c;
+  --pulse-glow: rgba(33, 192, 99, 0.52);
+  --scroll-thumb: rgba(255, 255, 255, 0.16);
+  --scroll-thumb-hover: rgba(255, 255, 255, 0.28);
+  --selection-bg: #103529;
+}
+
+html[data-ui-skin="telegram"] {
+  --rail-bg: #141c27;
+  --rail-border: #0b121b;
+  --rail-active-bg: #2a3b4f;
+  --rail-active-fg: #72b8ff;
+  --rail-fg: #8f9eab;
+  --sidebar-bg: #141c27;
+  --canvas-bg: #0b1016;
+  --panel-bg: #17212b;
+  --header-bg: rgba(26, 34, 45, 0.92);
+  --header-bar-bg: rgba(18, 26, 35, 0.9);
+  --surface-1: #212b38;
+  --surface-2: #1c2633;
+  --surface-hover: #1e2936;
+  --border-subtle: #0b121b;
+  --text-main: #f5f5f5;
+  --text-dim: #8ca0b3;
+  --text-muted: #7f91a4;
+  --accent: #3f8ae0;
+  --accent-hover: #4e97ec;
+  --accent-soft: #2a3b4f;
+  --accent-fg: #72b8ff;
+  --accent-btn-fg: #ffffff;
+  --badge-count-bg: #3f8ae0;
+  --badge-count-fg: #ffffff;
+  --row-selected: #2b5278;
+  --row-selected-sub: #d2e4f6;
+  --msg-out: #376898;
+  --msg-in: #1d252f;
+  --msg-meta: #bfd2e6;
+  --tick-color: #b5e0ff;
+  --quote-out-bg: rgba(255, 255, 255, 0.1);
+  --quote-out-bar: rgba(255, 255, 255, 0.78);
+  --quote-in-bg: rgba(42, 59, 47, 0.6);
+  --quote-in-bar: #4cc370;
+  --pulse-glow: rgba(63, 138, 224, 0.52);
+  --scroll-thumb: rgba(255, 255, 255, 0.14);
+  --scroll-thumb-hover: rgba(255, 255, 255, 0.26);
+  --selection-bg: #2b5278;
+}
+
+/* Emoji font stack toggle (Google Noto Color Emoji — OFL 1.1 / Legal vs OS Native) */
+html[data-emoji="noto"],
+html[data-emoji="noto"] body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+}
+
+html[data-emoji="system"],
+html[data-emoji="system"] body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll-thumb) transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--canvas-bg);
+  color: var(--text-main);
+}
+
+::selection {
+  background: var(--selection-bg);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scroll-thumb-hover);
+}
+
+.gpu-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  contain: strict;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Telegram wallpapers */
+.tg-wallpaper-pattern {
+  background-color: #0b1016;
+  background-image:
+    radial-gradient(rgba(100, 181, 246, 0.055) 1px, transparent 1px),
+    radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: 0 0, 16px 16px;
+}
+
+.tg-wallpaper-midnight {
+  background: linear-gradient(180deg, #0e1621 0%, #0a1119 100%);
+}
+
+.tg-wallpaper-amoled {
+  background-color: #000000;
+}
+
+/* WhatsApp wallpapers (100% offline inline SVG doodle — zero network calls!) */
+.wa-wallpaper-doodle {
+  background-color: #161717;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220' fill='none' stroke='%23ffffff' stroke-opacity='0.055' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 30h26a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H32l-8 7v-7h-2a6 6 0 0 1-6-6V36a6 6 0 0 1 6-6z'/%3E%3Ccircle cx='115' cy='42' r='14'/%3E%3Cpath d='M109 45s2 4 6 4 6-4 6-4M110 38h.01M120 38h.01'/%3E%3Crect x='168' y='24' width='28' height='22' rx='4'/%3E%3Cpath d='m168 41 8-8 6 6 4-4 10 10'/%3E%3Cpath d='M36 105c-10-8-14-14-14-20a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 6-4 12-14 20z'/%3E%3Ccircle cx='106' cy='112' r='12'/%3E%3Cpath d='M106 105v7l5 3'/%3E%3Cpath d='m166 102 22-8-8 22-4-10z'/%3E%3Crect x='24' y='162' width='18' height='28' rx='4'/%3E%3Ccircle cx='33' cy='184' r='1'/%3E%3Cpath d='M92 174c0-10 8-16 18-16s18 6 18 16v8H92zM100 182h20'/%3E%3Cpath d='M168 164v22a6 6 0 1 1-4-5.6V168l18-5v18a6 6 0 1 1-4-5.6'/%3E%3Ccircle cx='66' cy='76' r='3'/%3E%3Cpath d='m142 74 4 8 8 1-6 6 1.5 8-7.5-4-7.5 4 1.5-8-6-6 8-1z'/%3E%3Ccircle cx='146' cy='146' r='4'/%3E%3Cpath d='m68 140 5-5m0 5-5-5'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+.wa-wallpaper-solid {
+  background-color: #161717;
+}
+
+.wa-wallpaper-amoled {
+  background-color: #000000;
+}
+
+/* WhatsApp Desktop subtle bubble corner tails */
+html[data-ui-skin="whatsapp"] .wa-tail-in::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -6px;
+  border-width: 0 7px 8px 0;
+  border-style: solid;
+  border-color: transparent var(--msg-in) transparent transparent;
+}
+
+html[data-ui-skin="whatsapp"] .wa-tail-out::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: -6px;
+  border-width: 8px 7px 0 0;
+  border-style: solid;
+  border-color: var(--msg-out) transparent transparent transparent;
+}
+
+html[data-ui-skin="whatsapp"] .wa-tail-revoked::before {
+  border-color: transparent transparent transparent transparent !important;
+}
+
+@keyframes msgPulseJump {
+  0% {
+    box-shadow: 0 0 0 0 var(--accent), 0 0 0 0 var(--pulse-glow);
+  }
+  30% {
+    box-shadow: 0 0 0 2.5px var(--accent), 0 0 22px 2px var(--pulse-glow);
+  }
+  100% {
+    box-shadow: 0 0 0 2px var(--accent), 0 0 12px 0 rgba(0, 0, 0, 0);
+  }
+}
+
+.msg-pulse-jump {
+  animation: msgPulseJump 1.1s ease-out;
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+@keyframes emojiSubtleFloat {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-2.5px) scale(1.06);
+  }
+}
+
+.emoji-subtle-anim {
+  display: inline-block;
+  animation: emojiSubtleFloat 2.4s ease-in-out infinite;
+  will-change: transform;
+}
